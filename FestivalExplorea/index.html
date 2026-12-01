@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Festival Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="navbar"></div>
+<header class="hero">
+  <h1>Discover India, One Festival at a Time</h1>
+  <p>Festival Explorer is an educational platform where you can learn about the history, rituals, food and attire of festivals celebrated across India.</p>
+  <a class="btn" href="explore.html">Explore Festivals</a>
+</header>
+<main class="container">
+  <h2 class="title">Festival Categories</h2>
+  <div class="grid">
+    <a class="cat-card" href="explore.html?category=Religious">Religious</a>
+    <a class="cat-card" href="explore.html?category=Harvest">Harvest</a>
+    <a class="cat-card" href="explore.html?category=Seasonal">Seasonal</a>
+    <a class="cat-card" href="explore.html?category=Regional">Regional</a>
+    <a class="cat-card" href="explore.html?category=National">National</a>
+  </div>
+  <h2 class="title" style="margin-top:40px">Featured Festivals</h2>
+  <div class="grid" id="featured"></div>
+  <h2 class="title" style="margin-top:40px">Explore by State</h2>
+  <div class="grid">
+    <div class="box"><h3>Kerala</h3><p>Onam</p></div>
+    <div class="box"><h3>Tamil Nadu</h3><p>Pongal</p></div>
+    <div class="box"><h3>Punjab</h3><p>Baisakhi</p></div>
+    <div class="box"><h3>West Bengal</h3><p>Durga Puja</p></div>
+    <div class="box"><h3>Maharashtra</h3><p>Ganesh Chaturthi</p></div>
+    <div class="box"><h3>Nagaland</h3><p>Hornbill Festival</p></div>
+  </div>
+  <h2 class="title" style="margin-top:40px">Explore by Month</h2>
+  <div class="grid">
+    <div class="box"><h3>January</h3><p>Pongal, Republic Day</p></div>
+    <div class="box"><h3>March</h3><p>Holi</p></div>
+    <div class="box"><h3>April</h3><p>Baisakhi</p></div>
+    <div class="box"><h3>September</h3><p>Onam, Ganesh Chaturthi</p></div>
+    <div class="box"><h3>October</h3><p>Durga Puja</p></div>
+    <div class="box"><h3>November</h3><p>Diwali</p></div>
+  </div>
+</main>
+<div id="footer"></div>
+<script src="script.js"></script>
+<script>
+loadNavbarFooter();
+showFeatured();
+</script>
+</body>
+</html>

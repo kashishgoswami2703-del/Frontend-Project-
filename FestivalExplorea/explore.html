@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore - Festival Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="navbar"></div>
+<main class="container">
+  <h1 class="title">Explore Festivals</h1>
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search festival name..." onkeyup="filterFestivals()">
+    <select id="state" onchange="filterFestivals()"><option value="">All States</option></select>
+    <select id="month" onchange="filterFestivals()"><option value="">All Months</option></select>
+    <select id="category" onchange="filterFestivals()">
+      <option value="">All Categories</option>
+      <option>Religious</option><option>Harvest</option><option>Seasonal</option><option>Regional</option><option>National</option>
+    </select>
+    <button onclick="clearFilters()">Clear</button>
+  </div>
+  <div class="grid" id="results"></div>
+</main>
+<div id="footer"></div>
+<script src="script.js"></script>
+<script>
+loadNavbarFooter();
+startExplore();
+</script>
+</body>
+</html>
