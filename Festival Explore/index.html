@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Festival Explorer | Discover India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">✦</span>
+            Festival<span>Explorer</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#explore" class="nav-link">Explore</a>
+            <a href="#states" class="nav-link">States</a>
+            <a href="#calendar" class="nav-link">Calendar</a>
+            <a href="#favorites" class="nav-link">Favorites</a>
+            <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+    </header>
+
+
+    <!-- MAIN APPLICATION -->
+    <main>
+
+        <!-- =========================
+             HOME PAGE
+        ========================== -->
+
+        <section class="page active" id="home">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <p class="eyebrow">✦ THE CULTURE OF INDIA</p>
+
+                    <h1>
+                        Every Festival Has
+                        A <span>Story</span> To Tell.
+                    </h1>
+
+                    <p class="hero-description">
+                        Explore India's vibrant festivals, discover ancient
+                        traditions and celebrate the beautiful diversity
+                        of our culture.
+                    </p>
+
+                    <a href="#explore" class="primary-btn">
+                        Explore Festivals →
+                    </a>
+
+                    <div class="hero-stats">
+                        <div>
+                            <h3>40+</h3>
+                            <p>Festivals</p>
+                        </div>
+
+                        <div>
+                            <h3>28</h3>
+                            <p>States</p>
+                        </div>
+
+                        <div>
+                            <h3>12</h3>
+                            <p>Months</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1000&q=85"
+                        alt="Indian festival celebration"
+                    >
+
+                    <div class="image-label">
+                        ✦ Celebrating India's Heritage
+                    </div>
+                </div>
+
+            </div>
+
+
+            <section class="home-featured">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DISCOVER SOMETHING SPECIAL</p>
+                        <h2>Popular <span>Festivals</span></h2>
+                    </div>
+
+                    <a href="#explore" class="text-link">
+                        View All →
+                    </a>
+                </div>
+
+                <div class="festival-grid" id="homeFestivals"></div>
+
+            </section>
+
+
+            <section class="home-banner">
+
+                <p class="eyebrow">EXPLORE INDIA</p>
+
+                <h2>One Country. Countless Celebrations.</h2>
+
+                <p>
+                    Every state has a unique story, tradition and
+                    celebration waiting to be discovered.
+                </p>
+
+                <a href="#states" class="primary-btn">
+                    Discover States →
+                </a>
+
+            </section>
+
+        </section>
+
+
+        <!-- =========================
+             EXPLORE PAGE
+        ========================== -->
+
+        <section class="page" id="explore">
+
+            <div class="page-banner">
+                <p class="eyebrow">EXPLORE & DISCOVER</p>
+                <h1>Explore <span>Festivals</span></h1>
+                <p>Find festivals by name, state, month and category.</p>
+            </div>
+
+
+            <div class="page-container">
+
+                <div class="filter-panel">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search festivals..."
+                        >
+                    </div>
+
+                    <select id="stateFilter">
+                        <option value="All">All States</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Religious">Religious</option>
+                        <option value="Harvest">Harvest</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Seasonal">Seasonal</option>
+                    </select>
+
+                    <select id="monthFilter">
+                        <option value="All">All Months</option>
+                    </select>
+
+                    <button class="reset-btn" id="resetBtn">
+                        Reset ↻
+                    </button>
+
+                </div>
+
+
+                <div class="section-heading">
+                    <h2>All <span>Celebrations</span></h2>
+
+                    <p id="resultCount">Showing festivals</p>
+                </div>
+
+                <div class="festival-grid" id="festivalContainer"></div>
+
+                <p class="no-results" id="noResults">
+                    No festivals found. Try different filters!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             STATES PAGE
+        ========================== -->
+
+        <section class="page" id="states">
+
+            <div class="page-banner">
+                <p class="eyebrow">CULTURAL DIVERSITY</p>
+                <h1>Discover by <span>State</span></h1>
+                <p>Explore the traditions and festivals of different Indian states.</p>
+            </div>
+
+            <div class="page-container">
+
+                <div class="state-grid" id="stateContainer"></div>
+
+                <div class="state-results" id="stateResults">
+
+                    <div class="section-heading">
+                        <h2 id="stateTitle">State Festivals</h2>
+                        <button class="reset-btn" id="backStates">
+                            ← All States
+                        </button>
+                    </div>
+
+                    <div class="festival-grid" id="stateFestivals"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CALENDAR PAGE
+        ========================== -->
+
+        <section class="page" id="calendar">
+
+            <div class="page-banner">
+                <p class="eyebrow">PLAN YOUR CELEBRATIONS</p>
+                <h1>Festival <span>Calendar</span></h1>
+                <p>Discover festivals throughout the year.</p>
+            </div>
+
+            <div class="page-container">
+
+                <div class="calendar-header">
+
+                    <h2 id="calendarMonth">January</h2>
+
+                    <div>
+                        <button id="prevMonth" class="calendar-btn">←</button>
+                        <button id="nextMonth" class="calendar-btn">→</button>
+                    </div>
+
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <div class="section-heading calendar-results-heading">
+                    <h2 id="monthFestivalTitle">January Festivals</h2>
+                </div>
+
+                <div class="festival-grid" id="calendarFestivals"></div>
+
+                <p class="no-results" id="calendarEmpty">
+                    No sample festivals listed for this month.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FAVORITES PAGE
+        ========================== -->
+
+        <section class="page" id="favorites">
+
+            <div class="page-banner">
+                <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                <h1>My <span>Favorites</span></h1>
+                <p>All your saved festivals in one place.</p>
+            </div>
+
+            <div class="page-container">
+
+                <div class="section-heading">
+                    <h2>Saved <span>Festivals</span></h2>
+                    <p id="favoritePageCount">0 saved festivals</p>
+                </div>
+
+                <div class="festival-grid" id="favoriteContainer"></div>
+
+                <p class="no-results" id="favoriteEmpty">
+                    You haven't saved any festivals yet.
+                    Explore festivals and click the heart icon!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FESTIVAL DETAILS PAGE
+        ========================== -->
+
+        <section class="page" id="details">
+
+            <div class="page-container">
+
+                <button class="back-btn" id="backFromDetails">
+                    ← Back
+                </button>
+
+                <div class="details-layout">
+
+                    <div class="details-image">
+                        <img id="detailImage" src="" alt="Festival">
+                    </div>
+
+                    <div class="details-content">
+
+                        <p class="eyebrow" id="detailCategory"></p>
+
+                        <h1 id="detailName"></h1>
+
+                        <p class="detail-location" id="detailLocation"></p>
+
+                        <p id="detailDescription"></p>
+
+                        <div class="detail-info">
+                            <p>
+                                <strong>Month:</strong>
+                                <span id="detailMonth"></span>
+                            </p>
+
+                            <p>
+                                <strong>State:</strong>
+                                <span id="detailState"></span>
+                            </p>
+
+                            <p>
+                                <strong>Tradition:</strong>
+                                <span id="detailTradition"></span>
+                            </p>
+                        </div>
+
+                        <button class="primary-btn" id="detailFavoriteBtn">
+                            ♡ Add to Favorites
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ABOUT PAGE
+        ========================== -->
+
+        <section class="page" id="about">
+
+            <div class="page-banner">
+                <p class="eyebrow">OUR PURPOSE</p>
+                <h1>About <span>Us</span></h1>
+                <p>Celebrating the spirit and heritage of India.</p>
+            </div>
+
+            <div class="about-content">
+
+                <div class="about-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1000&q=85"
+                        alt="Indian cultural celebration"
+                    >
+                </div>
+
+                <div>
+                    <p class="eyebrow">OUR MISSION</p>
+
+                    <h2>Connecting People Through <span>Culture</span></h2>
+
+                    <p>
+                        Festival Explorer is a cultural discovery platform
+                        designed to introduce people to India's rich
+                        traditions and celebrations.
+                    </p>
+
+                    <p>
+                        From colorful festivals to regional harvest
+                        celebrations, we bring cultural information
+                        together in one place.
+                    </p>
+
+                    <h3>What You Can Discover</h3>
+
+                    <ul>
+                        <li>Festivals from different Indian states</li>
+                        <li>Festival dates and months</li>
+                        <li>Traditional customs and celebrations</li>
+                        <li>Personalized festival favorites</li>
+                        <li>Month-wise festival calendar</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">✦</span>
+            Festival<span>Explorer</span>
+        </a>
+
+        <p>Discover. Celebrate. Preserve our Heritage.</p>
+
+        <p class="copyright">
+            © 2026 Festival Explorer. Made with ❤️ in India.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
